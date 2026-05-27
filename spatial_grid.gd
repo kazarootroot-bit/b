@@ -48,7 +48,6 @@ func get_nearby(pos: Vector3) -> Array:
 
 	var result := []
 	var center = _cell(pos)
-"res://HitEffect.tscn"
 	for x in range(-1, 2):
 		for y in range(-1, 2):
 			for z in range(-1, 2):
