@@ -67,6 +67,9 @@
 [ext_resource type="PackedScene" uid="uid://crosshair" path="res://Crosshair.tscn" id="70_crosshair"]
 [ext_resource type="PackedScene" path="res://PauseMenu.tscn" id="71_pause_menu"]
 [ext_resource type="Script" uid="uid://cv5di0gbscl7b" path="res://ai_director.gd" id="72_ai_director"]
+[ext_resource type="PackedScene" uid="uid://enemy_bad_scene" path="res://Enemy_bad.tscn" id="73_enemy_bad"]
+[ext_resource type="PackedScene" uid="uid://enemy_avant_scene" path="res://Enemy_avant.tscn" id="74_enemy_avant"]
+[ext_resource type="PackedScene" uid="uid://enemy_arriere_scene" path="res://Enemy_arriere.tscn" id="75_enemy_arriere"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l2x6l"]
 albedo_texture = ExtResource("3_0yo45")
@@ -5715,6 +5718,40 @@ shape = SubResource("CapsuleShape3D_fo65l")
 [node name="Crosshair" parent="CanvasLayer" unique_id=787199680 instance=ExtResource("70_crosshair")]
 
 [node name="PauseMenu" parent="CanvasLayer" unique_id=2068859334 instance=ExtResource("71_pause_menu")]
+
+[node name="Enemy_bad1" parent="." instance=ExtResource("73_enemy_bad")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, -20)
+variant_id = 0
+
+[node name="Enemy_bad2" parent="." instance=ExtResource("73_enemy_bad")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, -25)
+variant_id = 1
+
+[node name="Enemy_bad3" parent="." instance=ExtResource("73_enemy_bad")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, -35)
+variant_id = 2
+
+[node name="Enemy_bad4" parent="." instance=ExtResource("73_enemy_bad")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -40)
+variant_id = 3
+
+[node name="EnemyArriere1" parent="." instance=ExtResource("75_enemy_arriere")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 0, -55)
+variant_id = 1
+
+[node name="EnemyAvant1" parent="." instance=ExtResource("74_enemy_avant")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -50)
+variant_id = 0
+enemy_arriere_path = NodePath("../EnemyArriere1")
+
+[node name="EnemyArriere2" parent="." instance=ExtResource("75_enemy_arriere")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, -65)
+variant_id = 2
+
+[node name="EnemyAvant2" parent="." instance=ExtResource("74_enemy_avant")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -60)
+variant_id = 1
+enemy_arriere_path = NodePath("../EnemyArriere2")
 
 [node name="AIDirector" type="Node" parent="." unique_id=1069176309]
 script = ExtResource("72_ai_director")

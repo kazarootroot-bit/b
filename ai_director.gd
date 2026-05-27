@@ -105,17 +105,22 @@ func _ready():
 # PROCESS
 # =========================================================
 
+var _enemy_cache_timer := 0.0
+
 func _process(delta):
 	session_time += delta
 	
-	# Trouver le joueur
+	# Trouver le joueur (une seule fois)
 	if not player or not is_instance_valid(player):
 		var players = get_tree().get_nodes_in_group("player")
 		if players.size() > 0:
 			player = players[0]
 	
-	# Mettre à jour la liste des ennemis
-	enemies = get_tree().get_nodes_in_group("enemies")
+	# Mettre à jour la liste des ennemis — throttlé à 1x/sec
+	_enemy_cache_timer += delta
+	if _enemy_cache_timer >= 1.0:
+		_enemy_cache_timer = 0.0
+		enemies = get_tree().get_nodes_in_group("enemies")
 	
 	# Analyse périodique
 	analysis_timer += delta

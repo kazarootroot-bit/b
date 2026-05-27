@@ -343,12 +343,17 @@ func start_auto_fire():
 # PROCESS
 # =========================================================
 
+var _check_enemies_timer := 0.0
+
 func _process(delta):
 	if is_dead:
 		_update_death_screen(delta)
 		return
 	
-	check_enemies_alive()
+	_check_enemies_timer += delta
+	if _check_enemies_timer >= 1.0:
+		_check_enemies_timer = 0.0
+		check_enemies_alive()
 	
 	# Mouse look
 	if mouse_delta != Vector2.ZERO:
@@ -889,29 +894,33 @@ func create_impact(pos, normal_vec, collider = null):
 # BLOOD EFFECT — taches de sang
 # =========================================================
 
+var _blood_mat_cache: StandardMaterial3D = null
+
+func _get_blood_material() -> StandardMaterial3D:
+	if _blood_mat_cache == null:
+		_blood_mat_cache = StandardMaterial3D.new()
+		_blood_mat_cache.albedo_color = Color(0.6, 0.0, 0.0, 0.9)
+		_blood_mat_cache.emission_enabled = true
+		_blood_mat_cache.emission = Color(0.4, 0.0, 0.0, 1)
+		_blood_mat_cache.emission_energy_multiplier = 2.0
+		_blood_mat_cache.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		_blood_mat_cache.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+		_blood_mat_cache.no_depth_test = true
+	return _blood_mat_cache
+
 func _spawn_blood_effect(pos: Vector3):
-	# Tache de sang 3D (plusieurs particules rouges)
-	for i in range(3):
+	for i in range(2):
 		var blood = MeshInstance3D.new()
 		var quad = QuadMesh.new()
 		quad.size = Vector2(0.15, 0.15)
 		blood.mesh = quad
-		var mat = StandardMaterial3D.new()
-		mat.albedo_color = Color(0.6, 0.0, 0.0, 0.9)
-		mat.emission_enabled = true
-		mat.emission = Color(0.4, 0.0, 0.0, 1)
-		mat.emission_energy_multiplier = 2.0
-		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
-		mat.no_depth_test = true
-		blood.material_override = mat
+		blood.material_override = _get_blood_material()
 		get_tree().current_scene.add_child(blood)
 		blood.global_position = pos + Vector3(
 			randf_range(-0.3, 0.3),
 			randf_range(-0.2, 0.4),
 			randf_range(-0.3, 0.3)
 		)
-		# Auto-destruction après 1.5s
 		var tween = get_tree().create_tween()
 		tween.tween_property(blood, "scale", Vector3.ZERO, 1.5).set_delay(0.5)
 		tween.tween_callback(blood.queue_free)
